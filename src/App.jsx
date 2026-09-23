@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import { setRegional, getRegional, trackEvent } from "./utils/analytics";
 import { loadPrefs, savePrefs } from "./utils/storage";
-
 import Header from "./components/Header";
 import Home from "./components/Home";
 import FAQScreen from "./components/FAQ";
@@ -32,24 +31,17 @@ const SECTION_LABELS = {
 export default function App() {
   const [screen, setScreen] = useState("home");
   const [regional, setRegionalState] = useState(() => getRegional());
-
-  // Accessibility
   const [fontScale, setFontScale] = useState(() => loadPrefs().fontScale);
   const [highContrast, setHighContrast] = useState(() => loadPrefs().highContrast);
 
-  // Apply font scale
   useEffect(() => {
     document.documentElement.style.setProperty("--font-scale", fontScale);
     savePrefs({ fontScale, highContrast });
   }, [fontScale, highContrast]);
 
-  // Apply high contrast
   useEffect(() => {
-    if (highContrast) {
-      document.documentElement.classList.add("high-contrast");
-    } else {
-      document.documentElement.classList.remove("high-contrast");
-    }
+    if (highContrast) document.documentElement.classList.add("high-contrast");
+    else document.documentElement.classList.remove("high-contrast");
   }, [highContrast]);
 
   const handleSetRegional = (r) => {
@@ -61,19 +53,14 @@ export default function App() {
   const navigate = (sc) => {
     setScreen(sc);
     window.scrollTo(0, 0);
-    if (sc !== "home") {
-      trackEvent("section_view", SECTION_LABELS[sc] || sc);
-    }
+    if (sc !== "home") trackEvent("section_view", SECTION_LABELS[sc] || sc);
   };
 
   const goHome = () => navigate("home");
 
-  // Keyboard shortcut for admin (Ctrl+Shift+A)
   useEffect(() => {
     const handler = (e) => {
-      if (e.ctrlKey && e.shiftKey && e.key === "A") {
-        navigate("admin");
-      }
+      if (e.ctrlKey && e.shiftKey && e.key === "A") navigate("admin");
     };
     window.addEventListener("keydown", handler);
     return () => window.removeEventListener("keydown", handler);
@@ -83,13 +70,8 @@ export default function App() {
     <>
       {screen === "home" && (
         <div className="min-h-screen bg-prf-50">
-          <Header title="Guia da IN — Eliminação de Documentos" sub="Polícia Rodoviária Federal" />
-          <Home
-            regional={regional}
-            setRegional={handleSetRegional}
-            onNavigate={navigate}
-          />
-          {/* Discreet admin link */}
+          <Header title="Guia de Eliminação Documental da PRF" sub="DIGEDE/CGLOG/DIAD • Polícia Rodoviária Federal" />
+          <Home regional={regional} setRegional={handleSetRegional} onNavigate={navigate} />
           <div className="text-center pb-4">
             <button
               onClick={() => navigate("admin")}
@@ -101,7 +83,6 @@ export default function App() {
           </div>
         </div>
       )}
-
       {screen === "faq" && <FAQScreen onBack={goHome} />}
       {screen === "decide" && <DecisionTree onBack={goHome} />}
       {screen === "calc" && <Calculator onBack={goHome} />}
@@ -112,7 +93,6 @@ export default function App() {
       {screen === "sorteio" && <Sorteio onBack={goHome} />}
       {screen === "classificacao" && <Classificacao onBack={goHome} />}
       {screen === "admin" && <Admin onBack={goHome} />}
-
       <FontControls
         fontScale={fontScale}
         setFontScale={setFontScale}

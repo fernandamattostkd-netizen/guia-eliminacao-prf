@@ -1,10 +1,6 @@
-/**
- * Tabela de amostragem — Anexo II da IN.
- * [limite superior, tamanho da amostra, percentual]
- * Infinity = acima de 10.000
- */
+/** Tabela de amostragem — Anexo II da minuta. */
 export const SAMPLE_TABLE = [
-  [100, "Todas", "100%"],
+  [132, "Todas", "Integral"],
   [200, 132, "66,0%"],
   [300, 169, "56,3%"],
   [500, 218, "43,6%"],
@@ -15,13 +11,12 @@ export const SAMPLE_TABLE = [
   [3000, 341, "11,4%"],
   [5000, 357, "7,1%"],
   [10000, 370, "3,7%"],
-  [Infinity, 385, "<3,7%"]
+  [Infinity, 385, "inferior a 3,9%"]
 ];
 
-/** Rótulos para exibição na tabela visual */
 export const SAMPLE_TABLE_DISPLAY = [
-  ["Até 100", "Todas", "100%"],
-  ["101–200", "132", "66,0%"],
+  ["Até 132", "Todas", "Integral"],
+  ["133–200", "132", "66,0%"],
   ["201–300", "169", "56,3%"],
   ["301–500", "218", "43,6%"],
   ["501–750", "255", "34,0%"],
@@ -31,32 +26,21 @@ export const SAMPLE_TABLE_DISPLAY = [
   ["2.001–3.000", "341", "11,4%"],
   ["3.001–5.000", "357", "7,1%"],
   ["5.001–10.000", "370", "3,7%"],
-  ["> 10.000", "385", "<3,7%"]
+  ["> 10.000", "385", "inferior a 3,9%"]
 ];
 
-/**
- * Calcula o tamanho da amostra para um dado total de unidades.
- * Retorna { size, pct, integral, tabelaPrev? }
- */
 export function getSampleSize(n) {
   if (n <= 0) return { size: 0, pct: "0%", integral: false };
-  if (n <= 100) return { size: n, pct: "100%", integral: true };
+  if (n <= 132) return { size: n, pct: "Integral", integral: true };
   for (const [limit, size, pct] of SAMPLE_TABLE) {
-    if (n <= limit) {
-      if (size >= n) return { size: n, pct: "100%", integral: true, tabelaPrev: size };
-      return { size, pct, integral: false };
-    }
+    if (n <= limit) return { size, pct, integral: false };
   }
-  return { size: 385, pct: "<3,7%", integral: false };
+  return { size: 385, pct: "inferior a 3,9%", integral: false };
 }
 
-/**
- * Retorna o índice da faixa destacada na tabela visual.
- * Usado para highlight da linha correspondente.
- */
 export function getHighlightIndex(n) {
   if (n <= 0) return -1;
-  if (n <= 100) return 0;
+  if (n <= 132) return 0;
   if (n <= 200) return 1;
   if (n <= 300) return 2;
   if (n <= 500) return 3;
