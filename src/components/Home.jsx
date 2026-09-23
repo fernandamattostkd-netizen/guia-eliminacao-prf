@@ -29,41 +29,43 @@ export default function Home({ regional, setRegional, onNavigate }) {
 
       <main className="max-w-3xl mx-auto px-4 pb-10 pt-5">
         <div className="bg-warn-light border-2 border-warn rounded-2xl p-4 mb-4 text-amber-900">
-        <p className="font-semibold">⚠️ Minuta em elaboração</p>
-        <p className="text-sm mt-1 leading-relaxed">
-          Esta versão do guia está alinhada à Minuta SEI 74768927 e à Nota Técnica nº 13/2026 (SEI 75858034). Em caso de divergência, prevalece o ato normativo vigente.
-        </p>
+          <p className="font-semibold">⚠️ Minuta em elaboração</p>
+          <p className="text-sm mt-1 leading-relaxed">
+            Esta versão do guia está alinhada à Minuta SEI 74768927 e à Nota Técnica nº 13/2026 (SEI 75858034). Em caso de divergência, prevalece o ato normativo vigente.
+          </p>
         </div>
 
-        <div className="bg-white rounded-2xl p-5 mb-4 shadow-sm border border-gray-200">
-          <label htmlFor="regional-select" className="block text-base font-semibold text-gray-500 mb-2">
-            Identifique sua regional:
+        <section className="regional-card" aria-labelledby="regional-title">
+          <h2 id="regional-title">Selecione sua regional</h2>
+          <label htmlFor="regional-select">
+            Escolha a SPRF
           </label>
           <select
             id="regional-select"
             value={regional}
             onChange={(e) => setRegional(e.target.value)}
-            className="w-full px-5 py-4 text-lg border-2 border-gray-300 rounded-xl bg-white text-gray-800 cursor-pointer"
+            className="regional-card__select"
           >
-            <option value="">Selecione sua Superintendência...</option>
+            <option value="">Selecione uma regional...</option>
             {REGIONAIS.map((r) => <option key={r} value={r}>{r}</option>)}
           </select>
-        </div>
+        </section>
 
-        <nav aria-label="Seções do guia">
+        <nav className="guide-actions" aria-label="Seções do guia">
           {MENU_ITEMS.map((item) => (
             <button
               key={item.id}
               onClick={() => onNavigate(item.id)}
-              className="flex items-center gap-4 w-full bg-white border-2 border-gray-300 rounded-2xl px-5 py-5 text-left text-lg font-semibold text-gray-800 mb-3 shadow-sm hover:border-prf-700 hover:bg-prf-50 active:bg-prf-100 transition-colors cursor-pointer"
+              className="action-card"
             >
-              <span className="text-4xl shrink-0 w-13 h-13 flex items-center justify-center bg-prf-100 rounded-xl" aria-hidden="true">
+              <span className="action-card__icon" aria-hidden="true">
                 {item.icon}
               </span>
-              <span>
-                <span className="block">{item.label}</span>
-                <span className="block text-[15px] text-gray-500 font-normal mt-1">{item.desc}</span>
+              <span className="action-card__content">
+                <span className="action-card__title">{item.label}</span>
+                <span className="action-card__description">{item.desc}</span>
               </span>
+              <span className="action-card__arrow" aria-hidden="true">›</span>
             </button>
           ))}
         </nav>

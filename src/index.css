@@ -120,6 +120,111 @@
   text-wrap: balance;
 }
 
+/* Controles da abertura: grandes, claros e fáceis de tocar. */
+.regional-card {
+  margin-bottom: 1rem;
+  padding: 1.5rem;
+  border: 1px solid #d7e0ea;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(15, 34, 51, 0.08);
+}
+.regional-card h2 {
+  margin: 0;
+  color: var(--color-prf-800);
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+.regional-card label {
+  display: block;
+  margin: 0.75rem 0 0.4rem;
+  color: #334155;
+  font-size: 1rem;
+  font-weight: 700;
+}
+.regional-card__select {
+  width: 100%;
+  min-height: 3.5rem;
+  padding: 0.75rem 3rem 0.75rem 1rem;
+  border: 2px solid #bdcad8;
+  border-radius: 0.75rem;
+  background-color: #fff;
+  color: #1a2332;
+  font-size: 1.125rem;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.regional-card__select:hover {
+  border-color: var(--color-prf-700);
+}
+.guide-actions {
+  display: grid;
+  gap: 0.75rem;
+}
+.action-card {
+  display: grid;
+  grid-template-columns: 3.75rem minmax(0, 1fr) 1.5rem;
+  align-items: center;
+  width: 100%;
+  min-height: 5.25rem;
+  padding: 1rem;
+  border: 2px solid #b9c8d7;
+  border-radius: 1rem;
+  background: #fff;
+  color: #1b3a5c;
+  box-shadow: 0 3px 10px rgba(15, 34, 51, 0.06);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+.action-card:hover {
+  border-color: var(--color-prf-700);
+  background: #f8fbff;
+  box-shadow: 0 8px 18px rgba(15, 34, 51, 0.1);
+  transform: translateY(-1px);
+}
+.action-card:active {
+  background: var(--color-prf-100);
+  transform: translateY(0);
+}
+.action-card__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.75rem;
+  background: var(--color-prf-100);
+  font-size: 1.8rem;
+}
+.action-card__content {
+  min-width: 0;
+}
+.action-card__title,
+.action-card__description {
+  display: block;
+}
+.action-card__title {
+  color: #17385c;
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+.action-card__description {
+  margin-top: 0.25rem;
+  color: #536476;
+  font-size: 0.94rem;
+  font-weight: 400;
+  line-height: 1.35;
+}
+.action-card__arrow {
+  color: var(--color-prf-800);
+  font-size: 2rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
 @media (max-width: 40rem) {
   .hero-banner {
     background-position: 38% center;
@@ -129,6 +234,28 @@
   }
   .hero-banner__unit {
     font-size: 0.75rem;
+  }
+  .regional-card {
+    padding: 1.25rem;
+  }
+  .regional-card h2 {
+    font-size: 1.35rem;
+  }
+  .action-card {
+    grid-template-columns: 3.35rem minmax(0, 1fr) 1.2rem;
+    min-height: 5rem;
+    padding: 0.9rem;
+  }
+  .action-card__icon {
+    width: 2.75rem;
+    height: 2.75rem;
+    font-size: 1.6rem;
+  }
+  .action-card__title {
+    font-size: 1.02rem;
+  }
+  .action-card__description {
+    font-size: 0.88rem;
   }
 }
 
