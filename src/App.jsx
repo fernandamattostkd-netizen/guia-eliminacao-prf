@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import { setRegional, getRegional, trackEvent } from "./utils/analytics";
 import { loadPrefs, savePrefs } from "./utils/storage";
-import Header from "./components/Header";
 import Home from "./components/Home";
 import FAQScreen from "./components/FAQ";
 import DecisionTree from "./components/DecisionTree";
@@ -70,7 +69,6 @@ export default function App() {
     <>
       {screen === "home" && (
         <div className="min-h-screen bg-prf-50">
-          <Header title="Guia de Eliminação Documental da PRF" sub="DIGEDE/CGLOG/DIAD • Polícia Rodoviária Federal" />
           <Home regional={regional} setRegional={handleSetRegional} onNavigate={navigate} />
           <div className="text-center pb-4">
             <button
