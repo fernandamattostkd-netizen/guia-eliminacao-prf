@@ -52,6 +52,20 @@ export default function Home({ regional, setRegional, onNavigate }) {
         </section>
 
         <nav className="guide-actions" aria-label="Seções do guia">
+          <a
+            href="https://prf-guia-monitoramento.fernandamattos-tkd.chatgpt.site"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="action-card"
+          >
+            <span className="action-card__icon" aria-hidden="true">▦</span>
+            <span className="action-card__content">
+              <span className="action-card__title">Monitoramento regional</span>
+              <span className="action-card__description">
+                Visão consolidada, ranking e histórico · painel privado em nova aba
+              </span>
+            </span>
+          </a>
           {MENU_ITEMS.map((item) => (
             <button
               key={item.id}
